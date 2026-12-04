@@ -35,11 +35,13 @@ jobs:
 ### Dependabot auto-merge
 
 `.github/workflows/dependabot-automerge.yml` を追加する。secrets は不要（`github.token` を使う）が、
-`contents: write` + `pull-requests: write` と `pull_request_target` トリガーが必要:
+`contents: write` + `pull-requests: write` と `pull_request` トリガーが必要。
+`pull_request_target` は GitHub が公開リポで既定で止める（起動前に `startup_failure` になる）ので使わない。
+Dependabot が起こした `pull_request` のトークンは既定で読み取り専用だが、`permissions:` で書き込みに上げられる:
 
 ```yaml
 name: Dependabot Auto-Merge
-on: pull_request_target
+on: pull_request
 permissions:
   contents: write
   pull-requests: write
